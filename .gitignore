@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+scratch/
+.env
+.env.*
+.rakha_studio_os_state.json
