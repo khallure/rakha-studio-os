@@ -1,6 +1,6 @@
 🌐 **Bahasa:** [English](README.md) · **Bahasa Indonesia**
 
-# Rakha Studio OS (`v2.0.0`)
+# Rakha Studio OS (`v2.0.1`)
 
 Sistem kerja global ringan untuk Antigravity yang memberantas kerja dua kali (*rework*), hasil bergaya "AI slop," kebiasaan salah waktu saat `/compact`, serta rasa takut *"chat baru pasti lupa konteks"* — dirancang untuk **studio kreatif** (website, brand kit, 3D, motion/video, PDF, media sosial) maupun **aplikasi software multi-platform** (Web, Desktop, Mobile Native, Plugin/MCP).
 
@@ -38,7 +38,7 @@ flowchart TD
 
 ```text
 rakha-studio-os/
-├── plugin.json                        # Identitas plugin Antigravity (v2.0.0)
+├── plugin.json                        # Identitas plugin Antigravity (v2.0.1)
 ├── hooks.json                         # Pemicu otomatis (SessionStart & PreInvocation)
 ├── package.json                       # Metadata & perintah npm test / check
 ├── LICENSE                            # Lisensi terbuka MIT
@@ -150,9 +150,9 @@ Di Antigravity, *hook* adalah skrip otomatis yang dipanggil sebelum sesi dimulai
 
 ### Cara Kerja `scripts/spawn-handoff.mjs`
 Memanggil layanan lokal `ConversationService/CreateConversation` milik Antigravity lewat Connect HTTP+JSON:
-- Otomatis mengambil alamat server (`ANTIGRAVITY_LS_ADDRESS`), token sesi (`ANTIGRAVITY_CSRF_TOKEN`), ID proyek (`ANTIGRAVITY_PROJECT_ID`), dan ID chat asal (`ANTIGRAVITY_CONVERSATION_ID`).
+- Otomatis mengambil alamat server (`ANTIGRAVITY_LS_ADDRESS`), token sesi (`ANTIGRAVITY_CSRF_TOKEN`), ID proyek (`ANTIGRAVITY_PROJECT_ID`, bisa ditimpa lewat `--project-id <id>`), dan ID chat asal (`ANTIGRAVITY_CONVERSATION_ID`).
 - Default memakai **`gemini-4-neon-xhigh`** dan punya **cadangan otomatis ke `"pro"`** (tidak pernah diam-diam turun ke `flash`) kalau sewaktu-waktu ID model spesifik ditolak.
-- Otomatis menempelkan catatan **Parent Conversation Fallback** ke `transcript.jsonl` chat asal di path user masing-masing (`os.homedir()`), lalu mencetak tautan siap klik `[Buka Chat Baru](conversation://<id>)`.
+- Otomatis menempelkan catatan **Parent Conversation Fallback** ke `transcript.jsonl` chat asal di path user masing-masing (`os.homedir()`), lalu mencetak tautan siap klik `[Buka Chat Baru](conversation://<id>)` lengkap dengan info `projectIdSource`.
 
 ---
 
@@ -262,6 +262,8 @@ Kita kunci dulu fase ini:
   Memang sengaja disaring agar subagent tidak terganggu alarm telemetri konteks milik chat utama.
 * **Bagaimana kalau folder proyek saya tidak memakai Git?**
   Pastikan hanya **1 ruang chat yang mengedit folder/file yang sama pada satu waktu** agar perubahan tidak saling menimpa.
+* **Aturan 5 detik biar hasil Auto-Spawn selalu rapi di dalam folder Project sidebar:**
+  Sebelum mengirim pesan pertama proyek baru, bikin dulu foldernya lalu tautkan lewat tombol **`Projects (+)`** di sidebar Antigravity (atau pakai flag `--project-id <id>` di `spawn-handoff.mjs` kalau folder Project-nya baru saja dibuat belakangan), dan jangan hapus Project di sidebar selama chat masih di dalamnya karena `projectId` chat lokal bersifat permanen.
 
 ### Lisensi
 Dirilis di bawah **[Lisensi MIT](LICENSE)** — Copyright (c) 2026 Rakha Achmad.

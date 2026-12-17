@@ -19,6 +19,7 @@ function printHelp() {
       '  --brief-file <path>   Path to markdown/text handoff brief',
       '  --brief <str>         Inline handoff brief string',
       `  --model <str>         Model ID or tier alias (default: "${DEFAULT_MODEL}", auto-fallback: "pro")`,
+      '  --project-id <id>     Target Antigravity projectId override (default: $ANTIGRAVITY_PROJECT_ID)',
       '  --tags <csv>          Comma-separated tags (default: "handoff,rakha-studio-os")',
       '  --no-parent-footer    Omit the Parent Conversation Fallback section',
       '  -h, --help            Show this help message and exit'
@@ -33,6 +34,7 @@ function parseArgs(argv) {
     briefFile: '',
     brief: '',
     model: DEFAULT_MODEL,
+    projectId: '',
     tags: ['handoff', 'rakha-studio-os'],
     parentFooter: true
   };
@@ -49,6 +51,8 @@ function parseArgs(argv) {
       out.brief = argv[++i];
     } else if (arg === '--model' && argv[i + 1] !== undefined) {
       out.model = argv[++i];
+    } else if (arg === '--project-id' && argv[i + 1] !== undefined) {
+      out.projectId = argv[++i];
     } else if (arg === '--tags' && argv[i + 1] !== undefined) {
       out.tags = argv[++i]
         .split(',')
@@ -134,7 +138,10 @@ async function main() {
   }
   const lsAddress = normalizeUrlAddress(process.env.ANTIGRAVITY_LS_ADDRESS);
   const csrfToken = String(process.env.ANTIGRAVITY_CSRF_TOKEN || '').trim();
-  const projectId = String(process.env.ANTIGRAVITY_PROJECT_ID || '').trim();
+  const envProjectId = String(process.env.ANTIGRAVITY_PROJECT_ID || '').trim();
+  const argProjectId = String(args.projectId || '').trim();
+  const projectId = argProjectId || envProjectId;
+  const projectIdSource = argProjectId ? 'flag' : envProjectId ? 'env' : 'none';
   const sourceConversationId = String(process.env.ANTIGRAVITY_CONVERSATION_ID || '').trim();
 
   if (!lsAddress || !csrfToken) {
@@ -240,6 +247,7 @@ async function main() {
       link: `[Buka Chat Baru: ${finalTitle}](conversation://${conversationId})`,
       title: finalTitle,
       projectId: convo.metadata?.projectId || projectId || '',
+      projectIdSource,
       modelUsed,
       modelFallbackUsed
     }) + '\n'

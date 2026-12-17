@@ -293,7 +293,8 @@ try {
   });
   assert.equal(helpRes.status, 0, `Expected exit 0 from --help, got ${helpRes.status}`);
   assert.match(helpRes.stdout, /Usage:/);
-  console.log('PASS 10/10: Malformed stdin fails open & spawn-handoff.mjs --help exits 0');
+  assert.match(helpRes.stdout, /--project-id/);
+  console.log('PASS 10/10: Malformed stdin fails open & spawn-handoff.mjs --help exits 0 (incl. --project-id)');
 
   console.log('\nALL 10 TESTS PASSED!');
 } finally {

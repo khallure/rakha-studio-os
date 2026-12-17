@@ -19,6 +19,7 @@ Turn approved explorations, finished project phases, or long-thread breakthrough
 ## Mandatory Pre-Flight Checklist (Run BEFORE Mode A or Mode B)
 1. **Bootstrap & Sync Disk Memory First:** Check the active workspace root for `AGENTS.md` and `PROJECT_STATE.md`. If missing, create them (`AGENTS.md` ~`2 KB` pointing to `@PROJECT_STATE.md`, plus `PROJECT_STATE.md` `< 15 KB`) **before** spawning a new room. If already present, update `PROJECT_STATE.md` with all newly locked decisions, preset numbers, paths, and next backlog item.
 2. **Git Safety Check:** If the workspace is a Git repository with uncommitted finished changes from the current room, commit (or confirm commit) before starting a parallel build/porting room so changes stay cleanly isolated.
+3. **Project Sidebar Link Check:** Confirm the target workspace folder is already attached to the active Antigravity **Project** (or pass `--project-id <id>` to `spawn-handoff.mjs` when targeting a newly created sidebar Project). If a new project folder was created mid-conversation outside an attached Project, remind the user to link it via **Projects (`+`)** first so future auto-spawned rooms stay grouped inside the Project rather than sitting under top-level `Conversations`.
 
 ## Mandatory 5-Part Brief Structure
 
@@ -65,6 +66,6 @@ Once the user confirms moving to a new room:
      ```bash
      node "$HOME/.gemini/config/plugins/rakha-studio-os/scripts/spawn-handoff.mjs" --title "<Short Room Title>" --brief-file "<artifactDirectoryPath>/scratch/handoff-brief.md"
      ```
-   - Omit `--model` unless the user asks for another tier (defaults to high-tier `pro` / `gemini-4-neon-xhigh` with automatic fallback to `"pro"`, and automatically appends a **Parent Conversation Fallback** block linking the old `conversationId` and `transcript.jsonl`).
+   - Omit `--model` unless the user asks for another tier (defaults to high-tier `pro` / `gemini-4-neon-xhigh` with automatic fallback to `"pro"`, and automatically appends a **Parent Conversation Fallback** block linking the old `conversationId` and `transcript.jsonl`). Optionally pass `--project-id <id>` when targeting a specific sidebar Project other than `$ANTIGRAVITY_PROJECT_ID`.
    - If the terminal sandbox blocks `localhost` HTTP (`Port ... not allowed` / HTTP 403), rerun only that spawn command outside the sandbox per `conversations/SKILL.md`.
 4. Return the clickable **`[Buka Chat Baru: <Title>](conversation://<id>)`** link from stdout plus a 1-line summary confirming Turn 1 has already started.

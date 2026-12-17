@@ -1,6 +1,6 @@
 🌐 **Language:** **English** · [Bahasa Indonesia](README.id.md)
 
-# Rakha Studio OS (`v2.0.0`)
+# Rakha Studio OS (`v2.0.1`)
 
 A lightweight, global Antigravity workflow operating system that eliminates multi-version rework, "AI slop," premature over-compaction, and zero-context anxiety across fresh conversations — for both **creative studios** (web, brand systems, 3D, motion, PDF, social assets) and **multi-platform software projects** (Web, Desktop, Native Mobile, Plugins/MCP).
 
@@ -38,7 +38,7 @@ flowchart TD
 
 ```text
 rakha-studio-os/
-├── plugin.json                        # Antigravity plugin manifest (v2.0.0)
+├── plugin.json                        # Antigravity plugin manifest (v2.0.1)
 ├── hooks.json                         # Lifecycle bindings (SessionStart + PreInvocation)
 ├── package.json                       # Package metadata & npm test/check scripts
 ├── LICENSE                            # MIT License
@@ -149,9 +149,9 @@ Registered in `hooks.json` with a `5s` timeout and `< 30 ms` typical Node ESM ex
 ### `scripts/spawn-handoff.mjs` (1-Click Conversation Spawner)
 Calls Antigravity's local Connect HTTP+JSON service (`http://$ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/CreateConversation`):
 - Reads `ANTIGRAVITY_LS_ADDRESS`, `ANTIGRAVITY_CSRF_TOKEN`, `ANTIGRAVITY_PROJECT_ID`, and `ANTIGRAVITY_CONVERSATION_ID` from the agent shell environment.
-- Accepts `--title`, `--brief-file`, `--brief`, stdin, `--model`, `--tags`, `--no-parent-footer`, and `--help`.
-- Defaults to high-capability **`gemini-4-neon-xhigh`** and automatically falls back to **`pro`** (never silently degrading to `flash`) if a given runtime rejects the explicit model string.
-- Automatically appends `## Parent Conversation Fallback` with the source `conversationId` and portable `os.homedir()` path to `transcript.jsonl`, then outputs `{ ok, conversationId, link, title, projectId, modelUsed, modelFallbackUsed }`.
+- Accepts `--title`, `--brief-file`, `--brief`, stdin, `--model`, `--project-id`, `--tags`, `--no-parent-footer`, and `--help`.
+- Defaults to high-capability **`gemini-4-neon-xhigh`** and automatically falls back to **`pro`** (never silently degrading to `flash`) if a given runtime rejects the explicit model string. Use `--project-id <id>` if you want the spawned chat placed into a newly linked sidebar Project instead of `$ANTIGRAVITY_PROJECT_ID`.
+- Automatically appends `## Parent Conversation Fallback` with the source `conversationId` and portable `os.homedir()` path to `transcript.jsonl`, then outputs `{ ok, conversationId, link, title, projectId, projectIdSource, modelUsed, modelFallbackUsed }`.
 
 ---
 
@@ -264,6 +264,7 @@ Let's lock this phase here:
 * **Why don't hooks show up inside `/plan` or `DeepInvestigator` subagent runs?**
   By design! Subagents are filtered out on step 0 so telemetry reminders never corrupt delegated planning/research turns.
 * **Non-Git workspaces:** If your project folder does not use Git, avoid running two writing conversations in parallel on the exact same directory. Wait for one room to finish its edit cycle or scope edits strictly to disjoint sub-folders.
+* **5-second rule so Auto-Spawned chats stay inside your sidebar Project:** Create and attach your new project folder via **Projects (`+`)** in the Antigravity sidebar *before* starting your kickoff conversation (or pass `--project-id <id>` to `spawn-handoff.mjs` after linking it), and do not delete an active Project from the sidebar while conversations still belong to it — local conversation `projectId` is immutable once created.
 
 ### License
 Released under the [MIT License](LICENSE) — Copyright (c) 2026 Rakha Achmad.

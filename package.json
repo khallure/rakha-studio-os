@@ -1,6 +1,6 @@
 {
   "name": "rakha-studio-os",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Global Antigravity workflow OS: brief locking, sandbox-first visual previews, objective token telemetry hooks, workstream room splitting, and 1-click auto-spawn handoffs.",
   "type": "module",
   "license": "MIT",

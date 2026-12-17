@@ -1,7 +1,7 @@
 {
   "name": "rakha-studio-os",
   "displayName": "Rakha Studio OS",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Global creative & engineering workflow system: brief locking, reference steal-vs-ban synthesis, sandbox-first visual previews, objective token telemetry hooks, workstream room splitting, and 1-click auto-spawn cross-conversation handoffs.",
   "suggestedPrompts": [
     "Lock a new project brief (Steal-vs-Ban Matrix + Anti-List + Toolchain Check) before building",

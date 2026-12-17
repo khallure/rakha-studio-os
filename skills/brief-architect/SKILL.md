@@ -50,3 +50,4 @@ Spend 1–2 minutes checking whether the proposed stack/tool can genuinely hit s
   - `✅ Kerjakan di chat ini`
   - `🚀 Pisah ke chat baru (1-Klik Auto-Spawn)`
 - When a new project's kickoff/research blueprint is approved, create root `AGENTS.md` (`~2 KB`, pointing to `@PROJECT_STATE.md` and brand/repo rules) and `PROJECT_STATE.md` (`< 15 KB`) **before** starting the Build room so every future conversation starts with 100% continuity.
+- If a brand-new workspace folder was created mid-conversation and is not yet attached to an Antigravity **Project** in the sidebar, briefly remind the user to link that folder via **Projects (`+`)** (and avoid deleting an active sidebar Project while threads still live in it) before auto-spawning Build rooms so all future chats stay grouped inside the Project.
